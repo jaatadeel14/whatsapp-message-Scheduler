@@ -3,7 +3,8 @@ from datetime import datetime, timedelta
 import time
 
 
-# 2 part
+# 2 part Code start from here.
+
 account_sid =""
 auth_token  =""
 
@@ -36,13 +37,15 @@ mesaage_body = input(f"Enter message you want to send to {name}:")
 date_str = input("Enter the date to send the message(YYYY-MM-DD):")
 time_str= input("Enter the time to send the message (HH:MM IN 24 hour Format):")
 
-# date time module 
+# date time module  strutcure
 
 # schedule_datetime = datetime.strptime(f"{date_str} {time_str}","%Y-%m%d %H:%M")
+
 schedule_datetime = datetime.strptime(f"{date_str} {time_str}", "%Y-%m-%d %H:%M")
 current_datetime = datetime.now()
 
-#calculate delay 
+# calculate delay time 
+
 time_difference = schedule_datetime - current_datetime
 delay_seconds = time_difference.total_seconds()
 
@@ -51,7 +54,8 @@ if delay_seconds <=0:
 else:
     print(f"Message scheduled to be sent to {name} at {schedule_datetime}.")
 
-    #wait untill the schedule time 
+    #wait untill the schedule time is ready
+
     time.sleep(delay_seconds)
 
     send_whatapp_message(recipient_number, mesaage_body)
